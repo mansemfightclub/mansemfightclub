@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>FIGHT — MANSEM FIGHT CLUB ($MANSEM)</title>
+<link rel="icon" type="image/png" href="assets/favicon.png?v=5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="config.js"></script>
+<script type="importmap">{ "imports": { "three": "./js/vendor/three.module.js" } }</script>
+<style>html, body { overflow: hidden; height: 100%; overscroll-behavior: none; }</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="index.html"><img class="brand-logo" src="assets/logo.png?v=5" alt="">MANSEM <em>FIGHT</em> CLUB</a>
+  <a class="navlink" href="meme.html">🎭 MEME</a>
+  <span class="chip"><b>$MANSEM</b></span>
+  <span class="spacer"></span>
+  <span class="chip" id="ticketChip">🎟 <b id="ticketCount">-</b></span>
+  <span class="chip" id="ptsChip">⭐ <b id="ptsCount">0</b> PTS</span>
+  <span class="chip ca" id="walletChip">CONNECT</span>
+</nav>
+
+<div id="game-wrap">
+  <div id="game3d"></div>
+  <div class="flash" id="flash"></div>
+  <div id="dmgLayer"></div>
+
+  <div class="hud">
+    <div class="top">
+      <div class="hpbar left">
+        <div class="name" id="pName">🐂 THE BLACK BULL</div>
+        <div class="track"><div class="fill" id="hpPlayer"></div></div>
+        <div class="rtrack"><div class="rfill" id="rageFill"></div></div>
+        <div class="rtag">🔥 RAGE — press R when full</div>
+      </div>
+      <div class="fight-timer" id="fightTimer">1:30</div>
+      <div class="hpbar right">
+        <div class="name" id="oppName">🐻 CUB</div>
+        <div class="track"><div class="fill" id="hpOpp"></div></div>
+        <div class="rtrack"><div class="rfill enemy" id="rageFillO"></div></div>
+        <div class="rtag right">🔥 RAGE</div>
+      </div>
+    </div>
+    <div class="combo" id="combo"></div>
+    <div class="announce"><div class="big" id="announce"></div></div>
+    <button class="help-btn" id="btnHelp" title="How to play">?</button>
+  </div>
+
+  <div class="controls" id="controls" style="display:none">
+    <button class="slip" id="btnDodgeL">◀ STEP<small>A</small></button>
+    <button class="strike jab" id="btnJab">JAB<small>J</small></button>
+    <button class="strike kick" id="btnKick">KICK<small>K</small></button>
+    <button class="strike knee" id="btnKnee">KNEE<small>L</small></button>
+    <button class="slip" id="btnDodgeR">STEP ▶<small>D</small></button>
+    <button class="rage" id="btnRage">🔥 RAGE<small>R</small></button>
+  </div>
+
+  <!-- MENU overlay -->
+  <div class="overlay" id="menu">
+    <div class="panel">
+      <h2>FIGHT <em>NIGHT</em></h2>
+      <p class="sub" id="menuSub">Connect your wallet to record points, or spar as a guest.</p>
+      <div class="row" id="loginRow">
+        <button class="btn" id="btnPhantom">👻 PHANTOM LOGIN</button>
+        <button class="btn ghost" id="btnGuest">SPAR AS GUEST</button>
+      </div>
+      <div id="menuMain" style="display:none">
+        <!-- STEP 1: create your fighter -->
+        <div id="setupStep">
+          <div class="side-label">1 · CHOOSE YOUR FIGHTER</div>
+          <div class="side-select">
+            <button class="side-card on" data-side="bull">
+              <img src="assets/char_mino_stance.png" alt="The Black Bull">
+              <b>🐂 THE BULL</b><span>Avenge the draw</span>
+            </button>
+            <button class="side-card" data-side="bear">
+              <img src="assets/char_bear_punch.png" alt="Barney the Bear">
+              <b>🐻 BARNEY</b><span>Keep the draw alive</span>
+            </button>
+          </div>
+          <div class="side-label">2 · NAME YOUR FIGHTER</div>
+          <div class="name-row">
+            <input id="fighterName" maxlength="16" placeholder="Fighter name (shown on the leaderboard)…" autocomplete="off">
+          </div>
+          <button class="btn gold startbtn" id="btnStart">🥊 START</button>
+        </div>
+        <!-- STEP 2: the ladder (shown after START) -->
+        <div id="ladderStep" style="display:none">
+        <div class="fighter-chip">
+          <span id="chipInfo">🐂 THE BULL</span>
+          <button id="btnChange">✏️ CHANGE</button>
+        </div>
+        <div class="tabbtns">
+          <button class="on" data-tab="ladder">LADDER</button>
+          <button data-tab="board">LEADERBOARD</button>
+          <button data-tab="claim">CLAIM</button>
+        </div>
+        <div id="tab-ladder">
+          <div class="opp-select" id="oppSelect"></div>
+          <div class="row" style="margin-top:4px">
+            <button class="btn ghost" id="btnHowto2" style="flex:1">❓ HOW TO PLAY</button>
+            <a class="btn ghost" href="index.html" style="flex:1">🏠 HOME</a>
+          </div>
+          <p class="sub" style="font-size:13px">🎟 <span id="menuTickets">5</span> fights left today • share a KO card for +1</p>
+        </div>
+        <div id="tab-board" style="display:none">
+          <div id="lbList"></div>
+        </div>
+        <div id="tab-claim" style="display:none">
+          <div class="statline"><span>Your points</span><b id="clPoints">0</b></div>
+          <div class="statline"><span>Claimable at launch</span><b id="clMesna">0 $MANSEM</b></div>
+          <div class="statline"><span>Claims open</span><b id="clOpen">24H AFTER LAUNCH</b></div>
+          <div class="row"><button class="btn gold" id="btnClaim" disabled>CLAIM $MANSEM</button></div>
+          <p class="sub" style="font-size:13px;margin-top:10px">🔒 <b>Claims open 24 hours after launch.</b> <b>Connect your Phantom wallet</b> now so your points are locked in and ready to claim — guests can't claim. 1 point = <span id="clRate"></span> $MANSEM.</p>
+        </div>
+        </div><!-- /ladderStep -->
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT overlay -->
+  <div class="overlay" id="result" style="display:none">
+    <div class="panel">
+      <h2 id="resTitle">NO MORE <em>DRAWS</em></h2>
+      <p class="sub" id="resSub"></p>
+      <img class="sharecard-img" id="resCard" alt="share card">
+      <div class="statline"><span>KO time</span><b id="resTime">-</b></div>
+      <div class="statline"><span>Points earned</span><b id="resPts">-</b></div>
+      <div class="row">
+        <button class="btn" id="btnShareX">📣 SHARE ON 𝕏 (+1 FIGHT)</button>
+        <button class="btn ghost" id="btnSaveCard">SAVE CARD</button>
+      </div>
+      <div class="row">
+        <button class="btn gold" id="btnNext">NEXT FIGHT</button>
+        <button class="btn ghost" id="btnMenu">BACK TO MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW TO PLAY overlay -->
+  <div class="overlay" id="howto" style="display:none">
+    <div class="panel">
+      <h2>HOW TO <em>FIGHT</em></h2>
+      <p class="sub">Walk the ring, dodge by moving, then punish. Every hit prints a candle.</p>
+      <div class="moves">
+        <div class="move"><span class="keys">WASD / ←↑↓→</span><span class="mv">MOVE</span><span class="d">walk freely around the ring — get in range to strike</span></div>
+        <div class="move"><span class="keys">move on the ⭕ tell</span><span class="mv">DODGE</span><span class="d">when the bear winds up, WALK away — big step = PERFECT</span></div>
+        <div class="move"><span class="keys">J</span><span class="mv">JAB</span><span class="d">fast, light — safe poke</span></div>
+        <div class="move"><span class="keys">K</span><span class="mv">KICK</span><span class="d">medium damage, medium speed</span></div>
+        <div class="move"><span class="keys">L</span><span class="mv">KNEE</span><span class="d">slow but heavy hitter</span></div>
+        <div class="move"><span class="keys">Space</span><span class="mv">QUICK JAB</span><span class="d">same as J — and mash to get up when downed</span></div>
+        <div class="move"><span class="keys">R / Enter</span><span class="mv">🔥 RAGE COMBO</span><span class="d">when your RAGE bar (under your HP) is full — a 5-hit bull-rush flurry</span></div>
+        <div class="move"><span class="keys">⚠️ enemy RAGE</span><span class="mv">RUN!</span><span class="d">the bear has a red RAGE bar too — when it fills, RUN from his combo (or fire your own RAGE to cancel it)</span></div>
+      </div>
+      <div class="combo-help">
+        <h3>COMBOS</h3>
+        <p>A <b>PERFECT dodge</b> (a big step as the strike lands) opens a window — chain hits fast to build a <b>COMBO</b>. Each hit in a row adds damage.</p>
+        <div class="combo-row"><span class="seq">J → J → K</span><span>ONE-TWO KICK</span></div>
+        <div class="combo-row"><span class="seq">J → K → L</span><span>💥 CASHOUT — flip-sweep finisher, huge damage</span></div>
+        <div class="combo-row"><span class="seq">K → K → L</span><span>💥 BULL RUSH — double-kick finisher</span></div>
+      </div>
+      <button class="btn gold" id="btnHowClose" style="width:100%">GOT IT — LET'S FIGHT 🥊</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script src="js/chart.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/wallet.js"></script>
+<script src="js/api.js"></script>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>

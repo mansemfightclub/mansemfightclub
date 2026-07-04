@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MANSEM FIGHT CLUB — $MANSEM | Avenge The Draw</title>
+<meta name="description" content="The Black Bull steps back in the ring. Punch-Out style boxing game — every punch prints a candle. Fight, KO, earn $MANSEM.">
+<meta property="og:title" content="MANSEM FIGHT CLUB — $MANSEM">
+<meta property="og:description" content="AVENGE THE DRAW. Fight the bears, print green candles, earn $MANSEM.">
+<meta property="og:image" content="assets/banner.png?v=5">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="assets/banner.png?v=5">
+<link rel="icon" type="image/png" href="assets/favicon.png?v=5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="config.js"></script>
+<script type="importmap">{ "imports": { "three": "./js/vendor/three.module.js" } }</script>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="index.html"><img class="brand-logo" src="assets/logo.png?v=5" alt="">MANSEM <em>FIGHT</em> CLUB</a>
+  <a class="navlink" href="fight.html">🥊 FIGHT</a>
+  <a class="navlink" href="meme.html">🎭 MEME</a>
+  <span class="chip"><b id="tickerChip">$MANSEM</b></span>
+  <span class="chip ca" id="caChip" title="Click to copy">CA: <span id="caText">COMING SOON</span></span>
+  <span class="spacer"></span>
+  <span class="chip" id="cdChip" style="display:none">🚀 <b id="cdMini"></b></span>
+  <div class="soc">
+    <a id="socX" href="#" target="_blank" rel="noopener" aria-label="X">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+    <a id="socTg" href="#" target="_blank" rel="noopener" aria-label="Telegram">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+    <a id="socGH" href="#" target="_blank" rel="noopener" aria-label="GitHub">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div id="hero3d"></div>
+  <div class="vignette"></div>
+  <div class="content">
+    <div class="hero-top">
+      <h1 class="wordmark">
+        <span class="l1">MANSEM <em>FIGHT</em> CLUB</span>
+        <span class="l2">AVENGE THE DRAW</span>
+      </h1>
+    </div>
+    <div class="hero-bottom">
+      <div class="hero-info">
+        <span class="chip ca" id="heroCA" title="Click to copy">CA: <b id="heroCAtext">SOON</b></span>
+        <span class="chip launch">🚀 LAUNCH · <b>MON JUL 6 · 2PM UTC</b></span>
+      </div>
+      <div class="cta">
+        <a class="btn" href="fight.html">🥊 ENTER THE RING</a>
+        <a class="btn gold" id="heroBuy" href="#" target="_blank" rel="noopener">💊 BUY ON PUMP.FUN</a>
+      </div>
+      <div class="countdown" id="countdown" style="display:none">
+        <div class="cell"><b id="cdD">0</b><span>DAYS</span></div>
+        <div class="cell"><b id="cdH">0</b><span>HRS</span></div>
+        <div class="cell"><b id="cdM">0</b><span>MIN</span></div>
+        <div class="cell"><b id="cdS">0</b><span>SEC</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- scrolling ticker -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>$MANSEM</span><i>★</i><span>NO MORE DRAWS</span><i>★</i><span>AVENGE THE DRAW</span><i>★</i><span>THE BULL IS BACK</span><i>★</i><span>EVERY PUNCH PRINTS A CANDLE</span><i>★</i>
+    <span>$MANSEM</span><i>★</i><span>NO MORE DRAWS</span><i>★</i><span>AVENGE THE DRAW</span><i>★</i><span>THE BULL IS BACK</span><i>★</i><span>EVERY PUNCH PRINTS A CANDLE</span><i>★</i>
+  </div>
+</div>
+
+<!-- WHAT IS THIS — fight game + meme lab -->
+<section class="section-pad reveal" id="whatis">
+  <div class="head-center">
+    <span class="kicker">$MANSEM · SOLANA</span>
+    <h2 class="big-head">A FIGHT GAME <em>&amp;</em> A MEME LAB</h2>
+    <p class="lead">MANSEM FIGHT CLUB is two things in one: a browser boxing game where the human-faced <b>Ansem bull</b> avenges the December-2024 draw — and a <b>meme factory</b> that turns the bull into shareable GIFs. All powered by <b>$MANSEM</b>.</p>
+  </div>
+  <div class="grid2">
+    <a class="feat-card" href="fight.html">
+      <div class="feat-emoji">🥊</div>
+      <h3>THE FIGHT</h3>
+      <p>Walk the ring SmackDown-style, dodge, combo and RAGE up a 7-level bear ladder. Every punch prints a candle. Points → $MANSEM.</p>
+      <span class="feat-go">ENTER THE RING →</span>
+    </a>
+    <a class="feat-card" href="meme.html">
+      <div class="feat-emoji">🎭</div>
+      <h3>THE MEMES</h3>
+      <p>Live 3D bull dances, punches &amp; walks. Add your own text, pick a background, then download or post the GIF straight to 𝕏.</p>
+      <span class="feat-go">OPEN MEME LAB →</span>
+    </a>
+  </div>
+</section>
+
+<!-- THE STORY — bull slides in from LEFT -->
+<section class="story reveal fromleft" id="story">
+  <div class="story-char"><div class="char3d" data-model="minotaur_lite" data-anim="Hip_Hop_Dance_2" data-accent="red" data-face="0.22"></div></div>
+  <div class="story-text">
+    <span class="kicker">THE STORY</span>
+    <h2>DECEMBER 2024.<br><em>DUBAI.</em></h2>
+    <p>The Black Bull stepped through the ropes against a bear named BitBoy. Three rounds. Twelve minutes of war. And when the final bell rang…</p>
+    <p class="big-line">the judges called it a <em>DRAW.</em></p>
+    <p>The timeline never forgave it. Neither did he.</p>
+  </div>
+</section>
+
+<!-- THE RETURN — bull punch from RIGHT -->
+<section class="story reveal fromright alt" id="return">
+  <div class="story-char"><div class="char3d" data-model="minotaur_lite" data-anim="FunnyDancing_02" data-accent="gold" data-face="-0.22"></div></div>
+  <div class="story-text">
+    <span class="kicker">THE RETURN</span>
+    <h2>NO JUDGES.<br>NO SCORECARDS.<br><em>NO ROBBERY.</em></h2>
+    <p>This time there is only the Bull, the bears, and a canvas that prints candles with every punch. Green when you land. Red when you don't.</p>
+    <p class="big-line">Settle it the only way that can't be rigged — a <em>KNOCKOUT.</em></p>
+  </div>
+</section>
+
+<!-- THE CHALLENGERS — bear from LEFT -->
+<section class="story reveal fromleft" id="bears">
+  <div class="story-char bear"><div class="char3d" data-model="bear_lite" data-anim="Hip_Hop_Dance_2" data-accent="blue" data-face="0.22"></div></div>
+  <div class="story-text">
+    <span class="kicker gold">THE CHALLENGERS</span>
+    <h2>EVERY BEAR<br>IN THE <em>BOOK.</em></h2>
+    <p>Every bear that ever shorted your bag is in this arena. The <b>Cub</b>. <b>Barney</b>. And the golden monster they call <b>The Draw</b>.</p>
+    <p class="big-line">They came to keep the draw alive.<br>You came to <em>end it.</em></p>
+  </div>
+</section>
+
+<!-- GAMEPLAY -->
+<section class="section-pad reveal" id="how">
+  <div class="head-center">
+    <span class="kicker">STEP INTO THE RING</span>
+    <h2 class="big-head">3 ROUNDS TO <em>GLORY</em></h2>
+    <p class="lead">Play free in your browser. No download. Every point converts to $MANSEM at launch.</p>
+  </div>
+  <div class="grid3">
+    <div class="card"><div class="num">01</div><h3>CONNECT</h3><p>Sign in with Phantom or spar as a guest. One wallet, one fighter record, one legend.</p></div>
+    <div class="card"><div class="num">02</div><h3>FIGHT</h3><p>Walk the ring with <b>WASD</b>, dodge by moving, chain <b>JAB → KICK → KNEE</b> combos and unleash the <b>RAGE COMBO</b> — before the bear fills his own rage bar and unleashes it on you.</p></div>
+    <div class="card"><div class="num">03</div><h3>CLAIM</h3><p>KO speed and health left become points. Points become <b>$MANSEM</b> when claims open. Share your KO card for bonus fights.</p></div>
+  </div>
+</section>
+
+<!-- THE LADDER -->
+<section class="section-pad reveal" id="ladder">
+  <div class="head-center">
+    <span class="kicker gold">THE LADDER</span>
+    <h2 class="big-head">CLIMB. KO. <em>REPEAT.</em></h2>
+    <p class="lead">Seven levels. Seven bears. Each one hits harder than the last — and the champion at the top is a giant.</p>
+  </div>
+  <div class="grid3 opps">
+    <div class="opp-card">
+      <div class="opp-img cub"><img src="assets/char_bear_stance.png" alt="Cub" loading="lazy"></div>
+      <div class="tierbadge easy">LEVEL 1 · WARM-UP</div>
+      <h3>CUB</h3>
+      <p>A baby bear with big dreams and a glass jaw. First of seven.</p>
+    </div>
+    <div class="opp-card feature">
+      <div class="opp-img"><img src="assets/char_bear_punch.png" alt="Barney the Bear" loading="lazy"></div>
+      <div class="tierbadge hard">LEVEL 4 · PERSONAL</div>
+      <h3>BARNEY THE BEAR</h3>
+      <p>The bear that "won" last time. Fast hands, smug face. This one's personal.</p>
+    </div>
+    <div class="opp-card">
+      <div class="opp-img draw"><img src="assets/char_bear_stance.png" alt="The Draw" loading="lazy"></div>
+      <div class="tierbadge boss">LEVEL 7 · CHAMPIONSHIP</div>
+      <h3>THE DRAW</h3>
+      <p>The golden GIANT the judges protect — twice your size at the top of the ladder. Beat him and there's nothing left to argue about.</p>
+    </div>
+  </div>
+</section>
+
+<!-- $MANSEM TOKEN -->
+<section class="token reveal" id="token">
+  <div class="token-inner">
+    <div class="token-char"><div class="char3d bull" data-model="bison" data-anim="Armature|Unreal Take|baselayer" data-accent="gold" data-height="2.05" data-dist="4.6" data-camy="1.0" data-looky="0.82" data-face="0.5" data-sway="0.03"></div></div>
+    <div class="token-body">
+      <span class="kicker">THE COIN</span>
+      <h2 class="big-head">$<em id="tokTicker">MANSEM</em><br>ON SOLANA</h2>
+      <p class="lead">The Bull's ticker. Fight to earn it, hold it, and ride it to $1B. Fair launch on Pump.fun — no presale, no team allocation games.</p>
+      <div class="token-stats">
+        <div class="tstat"><b>JUL 6</b><span>· 2PM UTC LAUNCH</span></div>
+        <div class="tstat"><b>PUMP.FUN</b><span>· FAIR LAUNCH</span></div>
+        <div class="tstat"><b>PLAY→EARN</b><span>· KO FOR $MANSEM</span></div>
+      </div>
+      <div class="token-cta">
+        <span class="chip ca" id="caChip2">CA: <span id="caText2">SOON</span></span>
+        <a class="btn gold" id="buyBtn" href="#" target="_blank" rel="noopener" style="display:none">💊 BUY ON PUMP.FUN</a>
+        <a class="btn" href="fight.html">🥊 ENTER THE RING</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-word">MANSEM <em>FIGHT</em> CLUB</div>
+  <div class="soc">
+    <a id="socX2" href="#" target="_blank" rel="noopener" aria-label="X">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>Twitter</span></a>
+    <a id="socTg2" href="#" target="_blank" rel="noopener" aria-label="Telegram">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>Telegram</span></a>
+    <a id="socGH2" href="#" target="_blank" rel="noopener" aria-label="GitHub">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a>
+  </div>
+  <div>© <span id="year"></span> MANSEM FIGHT CLUB — a parody fan game. Not financial advice. DYOR.</div>
+</footer>
+
+<script>
+(function () {
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('tickerChip').textContent = '$' + CFG.TICKER;
+  document.getElementById('tokTicker').textContent = CFG.TICKER;
+  ['caText', 'caText2', 'heroCAtext'].forEach((id) => document.getElementById(id).textContent = CFG.CA);
+  [['socX', 'x'], ['socTg', 'telegram'], ['socGH', 'github'],
+   ['socX2', 'x'], ['socTg2', 'telegram'], ['socGH2', 'github']].forEach(([id, k]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (CFG.SOCIALS[k]) el.href = CFG.SOCIALS[k]; else el.style.display = 'none';
+  });
+  // pump.fun buy buttons (hero + token strip)
+  ['buyBtn', 'heroBuy'].forEach((id) => {
+    const b = document.getElementById(id);
+    if (!b) return;
+    if (CFG.PUMP_URL) { b.href = CFG.PUMP_URL; b.style.display = 'inline-block'; }
+    else b.style.display = 'none';
+  });
+  const isRealCA = CFG.CA && CFG.CA.length >= 20; // a real Solana address, not a placeholder
+  ['caChip', 'caChip2', 'heroCA'].forEach((id) => {
+    document.getElementById(id).addEventListener('click', () => {
+      if (!isRealCA) return;
+      const el = document.getElementById(id);
+      const flash = () => { el.style.borderColor = '#22c55e'; setTimeout(() => el.style.borderColor = '', 800); };
+      const legacy = () => {
+        const t = document.createElement('textarea');
+        t.value = CFG.CA; t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); flash(); } catch (e) {}
+        document.body.removeChild(t);
+      };
+      // navigator.clipboard is undefined on non-secure origins (http LAN / pre-SSL host)
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(CFG.CA).then(flash).catch(legacy);
+      } else legacy();
+    });
+  });
+  // countdown
+  if (CFG.LAUNCH_UTC) {
+    const target = new Date(CFG.LAUNCH_UTC).getTime();
+    const cd = document.getElementById('countdown');
+    const mini = document.getElementById('cdChip');
+    cd.style.display = 'flex'; mini.style.display = 'inline-flex';
+    const iv = setInterval(tick, 1000);
+    tick(); // paint immediately, don't wait 1s
+    function tick() {
+      let s = (target - Date.now()) / 1000 | 0;
+      if (s <= 0) {
+        clearInterval(iv);
+        cd.innerHTML = '<div class="cell" style="min-width:160px"><b style="color:var(--gold)">LIVE</b><span>NOW 🚀</span></div>';
+        document.getElementById('cdMini').textContent = 'LIVE NOW 🚀';
+        return;
+      }
+      const d = s / 86400 | 0; s -= d * 86400;
+      const h = s / 3600 | 0; s -= h * 3600;
+      const m = s / 60 | 0; s -= m * 60;
+      cdD.textContent = d; cdH.textContent = h; cdM.textContent = m; cdS.textContent = s;
+      document.getElementById('cdMini').textContent = d + 'd ' + h + 'h ' + m + 'm';
+    }
+  }
+  // scroll-reveal: slide characters + fade text in when a section enters view
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.22 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+})();
+</script>
+<script src="js/chart.js"></script>
+<script type="module" src="js/hero3d.js"></script>
+<script type="module" src="js/sections3d.js"></script>
+</body>
+</html>
