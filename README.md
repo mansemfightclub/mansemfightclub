@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="banner-github.png" alt="MANSEM FIGHT CLUB" width="100%">
+  <img src="assets/banner.png" alt="MANSEM FIGHT CLUB" width="100%">
 </p>
 
 <h1 align="center">MANSEM FIGHT CLUB — $MANSEM</h1>
